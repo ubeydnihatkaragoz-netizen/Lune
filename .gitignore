@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+lunewin/logs/
+# Android / Gradle
+lunedroid/build/
+lunedroid/app/build/
+lunedroid/.gradle/
+lunedroid/.kotlin/
+lunedroid/local.properties
+lunedroid/.idea/
+*.apk
+*.aab
+*.jks
+*.keystore
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/

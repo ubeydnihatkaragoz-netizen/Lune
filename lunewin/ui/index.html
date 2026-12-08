@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>LuneWin</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="scenes/scenes.css">
+<link rel="stylesheet" href="karaoke.css">
+</head>
+<body>
+<div id="app" data-mode="idle" data-corner="bottom-right" data-border="flow" data-bg="mesh">
+
+  <!-- Arka plan: Liquid Mesh / Ambient / Pure Black -->
+  <div id="bg" aria-hidden="true">
+    <div id="bg-cover"></div>
+    <div id="mesh"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><i class="blob b4"></i></div>
+    <div id="bg-tint"></div>
+  </div>
+
+  <!-- Lumn kenar ışığı motoru -->
+  <div id="frame" aria-hidden="true">
+    <div class="glowwrap" id="fr-glow"><div class="ring wide"><i class="spin"></i></div></div>
+    <div class="ring thick" id="fr-thick"><i class="spin"></i></div>
+    <div class="ring core" id="fr-core"><i class="spin"></i></div>
+  </div>
+
+  <!-- A. NOTIFICATION STACK -->
+  <section id="stack" class="mode">
+    <div class="lock-clock" id="sk-clock">
+      <div class="lock-date" id="sk-date"></div>
+      <div class="lock-time" id="sk-time">0:00</div>
+      <canvas class="lock-dot" id="sk-dot"></canvas>
+    </div>
+    <div class="stack-area"><div class="stack" id="sk-stack"></div></div>
+    <div class="sk-now" id="sk-now"><img id="sk-now-cover" alt="" draggable="false"><span id="sk-now-text"></span></div>
+  </section>
+
+  <!-- B. LUNE CENTER PLAYER -->
+  <section id="center" class="mode">
+    <div class="c-wrap">
+      <div class="c-cover">
+        <div class="c-halo" id="c-halo"></div>
+        <div class="c-art"><div class="cover-ph"></div><img id="c-cover" alt="" draggable="false"></div>
+      </div>
+      <h1 id="c-title">—</h1>
+      <p id="c-artist"></p>
+      <div class="c-progress"><span id="c-cur">0:00</span><div class="c-bar" id="c-barwrap"><i id="c-bar"></i></div><span id="c-dur">0:00</span></div>
+      <div class="c-ctl">
+        <button class="gbtn" data-media="prev" aria-label="Önceki"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9.5 12z"/></svg></button>
+        <button class="gbtn big" data-media="play_pause" aria-label="Oynat/Duraklat"><svg viewBox="0 0 24 24" class="pp-icon"><path d="M8 5v14l11-7z"/></svg></button>
+        <button class="gbtn" data-media="next" aria-label="Sonraki"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l10.5-7z"/></svg></button>
+      </div>
+      <div class="pill" id="c-app">—</div>
+    </div>
+  </section>
+
+  <!-- C. LUNE EDITORIAL STAGE -->
+  <section id="editorial" class="mode">
+    <div class="stage-left">
+      <div class="cover-wrap"><div class="cover-ph"></div><img id="st-cover" alt="" draggable="false"></div>
+      <div class="meta">
+        <div class="app-tag" id="st-app"></div>
+        <h1 id="st-title">—</h1>
+        <p class="artist" id="st-artist"></p>
+        <p class="album" id="st-album"></p>
+      </div>
+      <div class="progress">
+        <div class="bar" id="st-barwrap"><i id="st-bar"></i></div>
+        <div class="times"><span id="st-cur">0:00</span><span id="st-dur">0:00</span></div>
+      </div>
+      <div class="controls">
+        <button class="gbtn" data-media="prev" aria-label="Önceki"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9.5 12z"/></svg></button>
+        <button class="gbtn big" data-media="play_pause" aria-label="Oynat/Duraklat"><svg viewBox="0 0 24 24" class="pp-icon"><path d="M8 5v14l11-7z"/></svg></button>
+        <button class="gbtn" data-media="next" aria-label="Sonraki"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l10.5-7z"/></svg></button>
+      </div>
+    </div>
+    <div class="stage-right">
+      <div class="lyrics-viewport" id="st-vp"><div class="lyrics-inner" id="st-inner"></div></div>
+      <div class="status-note" id="st-note"></div>
+      <canvas class="wave" id="st-wave"></canvas>
+    </div>
+  </section>
+
+  <!-- D. VERCI DESKTOP OVERLAY -->
+  <section id="overlay" class="mode">
+    <div class="capsule" id="cap">
+      <div class="cap-head">
+        <img id="cap-cover" alt="" draggable="false">
+        <div class="cap-meta"><b id="cap-title">—</b><span id="cap-artist"></span></div>
+        <div class="cap-clock" id="cap-clock"></div>
+      </div>
+      <div class="cap-lines">
+        <div class="cap-cur" id="cap-cur"></div>
+        <div class="cap-next" id="cap-next"></div>
+      </div>
+      <div class="cap-bar"><i id="cap-bar"></i></div>
+    </div>
+    <div class="ov-stack-wrap"><div class="stack compact" id="ov-stack"></div></div>
+    <!-- Dynamic Island (Ctrl+Alt+D): daralmis hap -> hover ile genisler (Python imlec takibi) -->
+    <div id="island">
+      <div class="is-row">
+        <img class="is-cover" id="is-cover" alt="" draggable="false">
+        <div class="is-mid"><div class="is-line" id="is-line"></div><div class="is-meta"><b id="is-title"></b><span id="is-artist"></span></div></div>
+        <div class="is-eq" id="is-eq"><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="is-ext">
+        <div class="is-ctl">
+          <button class="is-btn" data-media="prev" aria-label="Önceki"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9.5 12z"/></svg></button>
+          <button class="is-btn main" data-media="play_pause" aria-label="Oynat/Duraklat"><svg viewBox="0 0 24 24" class="pp-icon"><path d="M8 5v14l11-7z"/></svg></button>
+          <button class="is-btn" data-media="next" aria-label="Sonraki"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l10.5-7z"/></svg></button>
+        </div>
+        <div class="is-prog"><span id="is-cur">0:00</span><div class="is-bar"><i id="is-bar"></i></div><span id="is-clock"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- E. PURE AMOLED -->
+  <section id="amoled" class="mode">
+    <div class="am-left">
+      <canvas id="am-clock"></canvas>
+      <div class="am-meta">
+        <h1 id="am-title">—</h1>
+        <p id="am-artist"></p>
+        <div class="am-bar"><i id="am-bar"></i></div>
+        <div class="am-times"><span id="am-cur">0:00</span><span id="am-dur">0:00</span></div>
+      </div>
+    </div>
+    <div class="am-right">
+      <div class="lyrics-viewport" id="am-vp"><div class="lyrics-inner" id="am-inner"></div></div>
+      <div class="status-note" id="am-note"></div>
+    </div>
+  </section>
+
+  <!-- IDLE -->
+  <section id="idle" class="mode">
+    <div class="idle-clock" id="idle-clock">00:00</div>
+    <div class="idle-date" id="idle-date"></div>
+    <div class="idle-wait"><i></i><span>Medya Bekleniyor</span></div>
+  </section>
+
+  <!-- İkincil monitör -->
+  <section id="secondary" class="mode">
+    <div class="sec-clock" id="sec-clock"></div>
+    <div class="sec-line" id="sec-line"></div>
+    <div class="sec-next" id="sec-next"></div>
+    <div class="sec-meta" id="sec-meta"></div>
+  </section>
+
+  <!-- Floating Dock -->
+  <div id="edge-glow" aria-hidden="true"></div>
+  <div id="dock-zone"></div>
+  <!-- v4.5: Spotify'i acmadan sarki arama (iTunes arama -> Spotify'da cal) -->
+  <section id="search" aria-label="Şarkı ara" aria-hidden="true">
+    <div class="sr-head"><div id="sr-src" class="sr-src"></div><span class="sr-hint">Enter: çal · Esc: kapat</span></div>
+    <div id="sr-list" role="listbox"></div>
+  </section>
+  <nav id="dock" aria-label="Mod">
+    <label class="dk-search" title="Şarkı ara (Ctrl+F veya /)"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><input id="sr-input" type="search" placeholder="Şarkı, sanatçı ara…" autocomplete="off" spellcheck="false"></label>
+    <span class="dk-sep"></span>
+    <button class="dk" data-setmode="stack" title="Notification Stack"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="7" rx="2.5"/><rect x="5.5" y="13" width="13" height="4.5" rx="2" opacity=".6"/><rect x="7" y="19" width="10" height="2" rx="1" opacity=".35"/></svg></button>
+    <button class="dk" data-setmode="center" title="Lune Center Player"><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="12" rx="3"/><rect x="7" y="17" width="10" height="1.8" rx=".9"/><rect x="9" y="20.2" width="6" height="1.6" rx=".8" opacity=".6"/></svg></button>
+    <button class="dk" data-setmode="editorial" title="Lune Editorial Stage"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="8" height="8" rx="2"/><rect x="13" y="5" width="9" height="2" rx="1"/><rect x="13" y="9.5" width="7" height="2" rx="1" opacity=".6"/><rect x="13" y="14" width="8" height="2" rx="1" opacity=".35"/></svg></button>
+    <button class="dk" data-setmode="amoled" title="Pure AMOLED"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2.5"/></svg></button>
+    <button class="dk" data-setmode="overlay" title="Verci Desktop Overlay"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="3 2.2"/><rect x="11" y="13" width="8" height="5" rx="2"/></svg></button>
+    <span class="dk-sep"></span>
+    <button class="dk" id="dk-border" title="Kenar Işığı (Ctrl+Alt+B)"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></button>
+    <button class="dk" id="dk-sync" title="Monitör Senkronu"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="8" height="6" rx="1.5"/><rect x="13.5" y="13" width="8" height="6" rx="1.5"/><path d="M8 15h4.5m0 0-2-2m2 2-2 2M16 9h-4.5m0 0 2-2m-2 2 2 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="dk-pill" id="dk-settings">Ayarlar</button>
+  </nav>
+
+  <!-- Glassmorphic Kontrol Paneli -->
+  <aside id="panel" aria-hidden="true">
+    <header><h2>LuneWin</h2><button id="pn-close" class="x" aria-label="Kapat">×</button></header>
+    <div class="pn-body" id="pn-body"></div>
+  </aside>
+
+  <div id="toast"></div>
+  <div id="scene-toast"></div>
+</div>
+<script src="kawarp_bg.js"></script>
+<script src="karaoke_engine.js"></script>
+<script src="scenes/manager.js"></script>
+<script src="scenes/spectrum.js"></script>
+<script src="scenes/ripple.js"></script>
+<script src="scenes/constellation.js"></script>
+<script src="scenes/highlighter.js"></script>
+<script src="scenes/book.js"></script>
+<script src="scenes/skin.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

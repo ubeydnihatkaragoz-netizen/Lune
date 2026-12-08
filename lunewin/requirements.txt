@@ -1,0 +1,16 @@
+# LuneWin - Windows 11, Python 3.11+
+PySide6>=6.6
+numpy>=1.26
+Pillow>=10.0
+aiohttp>=3.9
+pyaudiowpatch>=0.2.12.6; sys_platform == "win32"
+
+# SMTC: Python < 3.12 -> winsdk, Python >= 3.12 -> winrt-*
+winsdk>=1.0.0b10; sys_platform == "win32" and python_version < "3.12"
+winrt-runtime>=2.0; sys_platform == "win32" and python_version >= "3.12"
+winrt-Windows.Foundation>=2.0; sys_platform == "win32" and python_version >= "3.12"
+winrt-Windows.Foundation.Collections>=2.0; sys_platform == "win32" and python_version >= "3.12"
+winrt-Windows.Media>=2.0; sys_platform == "win32" and python_version >= "3.12"
+winrt-Windows.Media.Control>=2.0; sys_platform == "win32" and python_version >= "3.12"
+winrt-Windows.Storage.Streams>=2.0; sys_platform == "win32" and python_version >= "3.12"
+ytmusicapi>=1.8          # YouTube Music arama (girissiz, resmi olmayan)

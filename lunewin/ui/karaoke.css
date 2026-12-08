@@ -1,0 +1,53 @@
+/* LuneWin v3.0 - Karaoke Sweep Engine stilleri.
+   Metin her zaman tamamen yazili: soluk katman (--k-off) + ustunden akan parlak katman (--k-on).
+   Gecis ucu %6 yumusak: bicak gibi degil, isik dalgasi gibi kayar. */
+:root {
+  --k-on: #ffffff;
+  --k-off: rgba(255, 255, 255, .22);
+  --k-glowc: rgba(255, 255, 255, .55);
+  --k-glow: .6;
+  --k-lift: -1.5px;
+}
+.kw {
+  --p: 0;
+  display: inline-block; white-space: pre; position: relative;
+  padding: .12em .05em .14em; margin: -.12em -.05em -.14em;   /* background-clip: text inis/cikis harflerini kirpmasin */
+  color: transparent;
+  background-image: linear-gradient(90deg,
+    var(--k-on) 0%, var(--k-on) calc(var(--p) * 112% - 12%),
+    var(--k-off) calc(var(--p) * 112%), var(--k-off) 100%);
+  -webkit-background-clip: text; background-clip: text;
+  transform: translate3d(0, 0, 0);
+  transition: transform .55s cubic-bezier(.22, 1, .36, 1), filter .6s cubic-bezier(.22, 1, .36, 1);
+}
+.kw.kw-done { --p: 1; }
+.kw.kw-cur {
+  transform: translate3d(0, var(--k-lift), 0);
+  filter: drop-shadow(0 0 calc(18px * var(--k-glow)) var(--k-glowc));
+  transition: transform .35s cubic-bezier(.22, 1, .36, 1), filter .35s linear;
+}
+.kw.kw-done.kw-afterglow { filter: drop-shadow(0 0 calc(8px * var(--k-glow)) var(--k-glowc)); }
+.kw.kw-still { --p: 1; }
+.kw.kw-gap { letter-spacing: .25em; }
+
+/* Word Pop Glow: kelime basladigi anda tamamen yanar + kucuk yay "pop" */
+#app.ks-pop .kw { background-image: none; color: var(--k-off); transition: color .18s linear, transform .5s cubic-bezier(.34, 1.56, .64, 1), filter .5s ease; }
+#app.ks-pop .kw.kw-cur, #app.ks-pop .kw.kw-done { color: var(--k-on); }
+#app.ks-pop .kw.kw-cur { transform: translate3d(0, var(--k-lift), 0) scale(1.06); }
+#app.ks-pop .kw.kw-still { color: var(--k-on); }
+
+/* Line Fade: tum satir birlikte yumusakca aydinlanir */
+#app.ks-fade .kw { background-image: none; color: var(--k-off); transition: color .7s cubic-bezier(.22, 1, .36, 1); }
+#app.ks-fade .kw.kw-cur, #app.ks-fade .kw.kw-done, #app.ks-fade .kw.kw-still { color: var(--k-on); }
+#app.ks-fade .kw.kw-cur { transform: none; }
+
+/* Whole-Word Focus: harf harf boyama yok; aktif kelime butun olarak aninda net + parlak, digerleri sakin 0.30 */
+.kw.kw-focus { background-image: none; color: var(--k-on); opacity: .30; filter: none; transform: none;
+  transition: opacity 140ms cubic-bezier(.22, 1, .36, 1), transform 140ms cubic-bezier(.22, 1, .36, 1), filter 140ms cubic-bezier(.22, 1, .36, 1), color 140ms linear; }
+.kw.kw-focus.kw-cur { opacity: 1; color: var(--k-focus, var(--k-on)); transform: translate3d(0, var(--k-lift), 0);
+  filter: drop-shadow(0 0 calc(16px * var(--k-glow)) var(--k-glowc)); }
+.kw.kw-focus.kw-done { opacity: .30; }
+.kw.kw-focus.kw-still { opacity: 1; }
+#app.ks-pop .kw.kw-focus, #app.ks-fade .kw.kw-focus { background-image: none; }
+
+@media (prefers-reduced-motion: reduce) { .kw, .kw.kw-cur { transition: none; transform: none; } }
